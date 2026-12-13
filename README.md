@@ -6,7 +6,7 @@ My main open-source project is **[IntelliDocs](https://github.com/sagnik31/Intel
 
 ## Featured project: IntelliDocs
 
-[![IntelliDocs reading a synthetic lab report, checking it, and highlighting the cited line of a value](https://github.com/sagnik31/IntelliDocs/raw/main/docs/images/intellidocs-demo.gif)](https://github.com/sagnik31/IntelliDocs)
+<a href="https://github.com/sagnik31/IntelliDocs"><img src="https://github.com/sagnik31/IntelliDocs/raw/main/docs/images/intellidocs-demo.gif" width="600" alt="IntelliDocs reading a synthetic lab report, checking it, and highlighting the cited line of a value"></a>
 
 An agentic document pipeline on small local models (LangGraph, Ollama). It reads medical and finance documents with a 4B vision-language model, checks every value in code, files each one under the patient or vendor printed on it, and answers questions with every number cited to its line.
 
