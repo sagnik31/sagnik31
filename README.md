@@ -16,7 +16,7 @@ Agentic AI Engineer based in Bengaluru, India. I build production LLM agent syst
 
 - **[Word-Hunt](https://github.com/sagnik31/word-hunt)**: a word-guessing game scored by semantic similarity between words.
 - **[IntelliDocs](https://github.com/sagnik31/IntelliDocs)**: an agentic document pipeline on small local models (LangGraph, Ollama). It reads medical and finance documents, checks every value in code, files each one by the name printed on it, and answers questions with every value cited to its line. It includes an MCP server, fault-injection evals in CI and live evals with confidence intervals.
-- **[Focus-Lock](https://github.com/sagnik31/focus-lock)**: a Windows desktop app that blocks distracting apps and websites during timed or scheduled focus sessions, and keeps blocking them after the window is closed. Built with Go and React (TypeScript) on Wails.
+- **[Focus-Lock](https://github.com/sagnik31/focus-lock)**: a Windows app and website blocker that keeps a focus session in force even if you close the window, kill the process or change the clock. An elevated enforcer restarts itself every minute, the config is HMAC-signed, and one pure policy function lets a running session get stricter but never weaker. Built with Go and React (TypeScript) on Wails, with weekly signed releases.
 
 ## Open-source contributions
 
