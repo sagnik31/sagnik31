@@ -15,7 +15,7 @@ Agentic AI Engineer based in Bengaluru, India. I build production LLM agent syst
 ## Projects
 
 - **[Word-Hunt](https://github.com/sagnik31/word-hunt)**: a word-guessing game scored by semantic similarity between words.
-- **[Med-Sum](https://github.com/sagnik31/med-sum)**: a retrieval-augmented app that summarises medical records.
+- **[IntelliDocs](https://github.com/sagnik31/IntelliDocs)**: an agentic document pipeline on small local models (LangGraph, Ollama). It reads medical and finance documents, checks every value in code, files each one by the name printed on it, and answers questions with every value cited to its line. It includes an MCP server, fault-injection evals in CI and live evals with confidence intervals.
 - **[Focus-Lock](https://github.com/sagnik31/focus-lock)**: a Windows desktop app that blocks distracting apps and websites during timed or scheduled focus sessions, and keeps blocking them after the window is closed. Built with Go and React (TypeScript) on Wails.
 
 ## Open-source contributions
