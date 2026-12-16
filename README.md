@@ -1,36 +1,48 @@
 # Sagnik Chakraborty
 
-Agentic AI Engineer based in Bengaluru, India. I build production LLM agent systems: orchestration harnesses, tool calling, failure recovery, agent memory, evals and multilingual voice for Indic languages. Previously at Reliance Jio (BharatIQ), Walmart Global Tech, Dremio and Amazon.
+Agentic AI Engineer. I build production LLM agent systems: orchestration harnesses, tool calling, failure recovery, agent memory, evals and multilingual voice for Indic languages. I have shipped production LLM systems since 2025, after 7+ years of backend engineering at Amazon, Dremio, BeepKart and Walmart Global Tech.
 
-My main open-source project is **[IntelliDocs](https://github.com/sagnik31/IntelliDocs)**, an agentic document pipeline on small local models.
+**Open to** Agentic AI and AI Engineer roles · available now · based in Bengaluru, India, and open to relocation with visa sponsorship
+
+## Production work
+
+**Reliance Intelligence (Jio) · JioBharatIQ, a multilingual AI assistant · Mar–Nov 2026 (contract)**, on the agentic orchestration team. Closed source.
+
+- **Deterministic fast path in the orchestrator:** app-action taps run their bound tool with no LLM call, in about 1–2 s instead of 20–90 s, behind a circuit-breaker fallback and a feature flag.
+- **Agent reliability:** a forced fallback answer where 61% of tool-failure turns had been silent; a maps tool's payload cut about 100×, from ~271K to ~3K tokens; a safety net so voice mode never goes silent.
+- **Multilingual voice output:** one streamed model call split into a spoken and an on-screen answer, across Indic languages and code-mixed English.
+- **Smart routing:** a pre-routing classifier (web search or model knowledge) and query-complexity routing between models, with per-language model evals.
+- **LLMOps:** per-query cost attribution on every LLM gateway call, which fixed a ~2.2× token under-count on tool turns; orchestrator observability with distributed tracing and AI monitoring.
 
 ## Featured project: IntelliDocs
 
 <a href="https://github.com/sagnik31/IntelliDocs"><img src="https://github.com/sagnik31/IntelliDocs/raw/main/docs/images/intellidocs-demo.gif" width="600" alt="IntelliDocs reading a synthetic lab report, checking it, and highlighting the cited line of a value"></a>
 
-An agentic document pipeline on small local models (LangGraph, Ollama). It reads medical and finance documents with a 4B vision-language model, checks every value in code, files each one under the patient or vendor printed on it, and answers questions with every number cited to its line.
+Document AI where models read and code decides. A LangGraph workflow reads medical and finance documents with a 4B vision-language model and checks every value in code. A tool-calling agent answers questions, and code checks every number against the line it cites before showing it. It runs small local models on purpose: if the guardrails make a 4B model safe, they hold for a stronger one.
 
 - **Durable agent runs:** a LangGraph graph with Postgres checkpoints, a leased job queue, model fallback with a circuit breaker, and every step stored and replayable.
-- **Models read; code decides:** derived values, flags, routing to review and every page are built by code, never written by a model.
-- **Tool-calling chat and an MCP server:** before an answer is shown, code checks that each number is on the line it cites.
-- **Evals:** fault-injection evals gated in CI, and live evals with Wilson intervals, an LLM judge and prompt-injection tests.
+- **Deterministic guardrails:** structured outputs, derived values, flags and every page built by code, and human-in-the-loop review when a value can't be traced.
+- **Citation grounding and MCP:** a tool-calling chat and an MCP server over the same read-only tools; no answer is shown until code finds each number on the line it cites.
+- **Evals:** fault-injection evals gated in CI, a record-and-replay harness, and live evals with Wilson intervals, LLM-as-a-judge and prompt-injection tests.
 
-**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): the checks catch 1471 of 1503 injected faults in the medical pack (97.9%, 95% CI 97.0%–98.5%; 2026-12-12), and the latest live run of the patient chat answered 67 of 67 questions with no wrong value shown (95% CI 94.6%–100%; 2026-12-13).
+**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): the checks catch 98% of 1,503 injected faults, and the chat has never shown a wrong value in a live run (152 of 152 questions in the latest runs).
 
 ## Focus areas
 
 - Agent orchestration and custom harness design, tool/function calling, MCP
-- Multimodal and multilingual voice agents (Hindi, English, Hinglish)
-- RAG, embeddings and vector databases (Qdrant, Pinecone)
+- Multimodal and multilingual voice agents (Indic languages and code-mixed English)
+- RAG, embeddings and vector databases (Qdrant)
 - Agent evaluation: golden datasets, LLM-as-a-judge, model benchmarking
 - LLMOps: LLM gateways, cost attribution, latency, observability
 
 **Stack:** Python, FastAPI, LangGraph, LangChain, Google ADK, Java, Go, GCP, AWS, Kubernetes
 
+**How I build:** with AI coding agents (Claude Code), held to architecture decision records, tests and eval gates that I design.
+
 ## Other projects
 
-- **[Word-Hunt](https://github.com/sagnik31/word-hunt)**: a daily word game where each guess is ranked by GloVe embedding similarity across 31,000 words ([play it](https://sagnik31.github.io/word-hunt/)). Its clues come from small local models (Qwen and Gemma on Ollama) grounded in WordNet: a second model fact-checks each set and plays the game from the clues alone, and a set that fails goes back to the writer with what failed. 187 of 200 clue sets passed every check. Built with FastAPI and vanilla JS, with tests guarding the scoring and word-list rules.
-- **[Focus-Lock](https://github.com/sagnik31/focus-lock)**: a Windows app and website blocker that keeps a focus session in force even if you close the window, kill the process or change the clock. An elevated enforcer restarts itself every minute, the config is HMAC-signed, and one pure policy function lets a running session get stricter but never weaker. Built with Go and React (TypeScript) on Wails, with weekly signed releases.
+- **[Word Hunt](https://github.com/sagnik31/word-hunt)**: a daily word game where each guess is ranked by GloVe embedding similarity across 31,000 words ([play it](https://sagnik31.github.io/word-hunt/); the free-tier server can take a minute to wake). Its clues come from a generator–verifier loop of small local models (Qwen and Gemma on Ollama) grounded in WordNet: a second model fact-checks each set and plays the game from the clues alone, and a set that fails goes back to the writer with what failed. 187 of 200 clue sets passed every check. Built with FastAPI and vanilla JS, with tests guarding the scoring and word-list rules.
+- **[Focus Lock](https://github.com/sagnik31/focus-lock)**: systems and security engineering in Go. A Windows app and website blocker that keeps a focus session in force even if you close the window, kill the process or change the clock. An elevated enforcer restarts itself every minute, the config is HMAC-signed, and one pure policy function lets a running session get stricter but never weaker. Built with Go and React (TypeScript) on Wails, with weekly signed releases.
 
 ## Open-source contributions
 
