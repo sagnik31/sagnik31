@@ -11,7 +11,7 @@ Agentic AI Engineer. I build production LLM agent systems: orchestration harness
 - **Deterministic fast path in the orchestrator:** app-action taps run their bound tool with no LLM call, in about 1–2 s instead of 20–90 s, behind a circuit-breaker fallback and a feature flag.
 - **Agent reliability:** a forced fallback answer where 61% of tool-failure turns had been silent; a maps tool's payload cut about 100×, from ~271K to ~3K tokens; a safety net so voice mode never goes silent.
 - **Multilingual voice output:** one streamed model call split into a spoken and an on-screen answer, across Indic languages and code-mixed English.
-- **Smart routing:** a pre-routing classifier (web search or model knowledge) and query-complexity routing between models, with per-language model evals.
+- **Agent evals and model selection:** a ~1,000-case multilingual golden set scored with LLM-as-a-judge plus skill-routing and tool-calling accuracy, intent classification for query-complexity routing, per-language model evals, and latency and quality benchmarks that informed the production model migration.
 - **LLMOps:** per-query cost attribution on every LLM gateway call, which fixed a ~2.2× token under-count on tool turns; orchestrator observability with distributed tracing and AI monitoring.
 
 ## Featured project: IntelliDocs
@@ -31,7 +31,7 @@ Document AI where models read and code decides. A LangGraph workflow reads medic
 
 - Agent orchestration and custom harness design, tool/function calling, MCP
 - Multimodal and multilingual voice agents (Indic languages and code-mixed English)
-- RAG, embeddings and vector databases (Qdrant)
+- RAG, embeddings and vector databases (Qdrant, Pinecone)
 - Agent evaluation: golden datasets, LLM-as-a-judge, model benchmarking
 - LLMOps: LLM gateways, cost attribution, latency, observability
 
