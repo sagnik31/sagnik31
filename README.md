@@ -22,7 +22,7 @@ Document AI where models read and code decides. A LangGraph workflow reads medic
 
 - **Durable agent runs:** a LangGraph graph with Postgres checkpoints, a leased job queue, model fallback with a circuit breaker, and every step stored and replayable.
 - **Deterministic guardrails:** structured outputs, derived values, flags and every page built by code, and human-in-the-loop review when a value can't be traced.
-- **Citation grounding and MCP:** a tool-calling chat and an MCP server over the same read-only tools; no answer is shown until code finds each number on the line it cites.
+- **Citation grounding and MCP:** the tool-calling chat shows no answer until code finds each number on the line it cites; an MCP server gives outside clients the same read-only tools through the API, so permissions and the audit log cover every call.
 - **Evals:** fault-injection evals gated in CI, a record-and-replay harness, and live evals with Wilson intervals, LLM-as-a-judge and prompt-injection tests.
 
 **Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): the checks catch 98% of 1,503 injected faults, and the chat has never shown a wrong value in a live run (152 of 152 questions in the latest runs).
@@ -31,11 +31,11 @@ Document AI where models read and code decides. A LangGraph workflow reads medic
 
 - Agent orchestration and custom harness design, tool/function calling, MCP
 - Multimodal and multilingual voice agents (Indic languages and code-mixed English)
-- RAG, embeddings and vector databases (Qdrant, Pinecone)
+- RAG and embeddings: RAG over vector databases (Qdrant, Pinecone) in production; embedding-based routing and ranking in these repos
 - Agent evaluation: golden datasets, LLM-as-a-judge, model benchmarking
 - LLMOps: LLM gateways, cost attribution, latency, observability
 
-**Stack:** Python, FastAPI, LangGraph, LangChain, Google ADK, Java, Go, GCP, AWS, Kubernetes
+**In these repos:** Python, Go, FastAPI, LangGraph, Ollama, MCP, PostgreSQL, OpenTelemetry, React, TypeScript · **In production work:** Google ADK, LangChain, Langfuse, Qdrant, Pinecone, Java, GCP, AWS, Kubernetes
 
 **How I build:** with AI coding agents (Claude Code), held to architecture decision records, tests and eval gates that I design.
 
