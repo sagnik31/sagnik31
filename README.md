@@ -6,7 +6,7 @@ Agentic AI Engineer. I build production LLM agent systems: orchestration harness
 
 ## Production work
 
-**Reliance Intelligence (Jio) · JioBharatIQ, a multilingual AI assistant · Mar–Nov 2026 (contract)**, on the agentic orchestration team. Closed source.
+**Reliance Intelligence (Jio, India's largest telecom operator) · JioBharatIQ, a multilingual AI assistant in private beta · Mar–Nov 2026 (contract)**, on the agentic orchestration team. Closed source.
 
 - **Deterministic fast path in the orchestrator:** app-action taps run their bound tool with no LLM call, in about 1–2 s instead of 20–90 s, behind a circuit-breaker fallback and a feature flag.
 - **Agent reliability:** a forced fallback answer where 61% of tool-failure turns had been silent; a maps tool's payload cut about 100×, from ~271K to ~3K tokens; a safety net so voice mode never goes silent.
@@ -16,33 +16,20 @@ Agentic AI Engineer. I build production LLM agent systems: orchestration harness
 
 ## Featured project: IntelliDocs
 
-<a href="https://github.com/sagnik31/IntelliDocs"><img src="https://github.com/sagnik31/IntelliDocs/raw/main/docs/images/intellidocs-demo.gif" width="600" alt="IntelliDocs reading a synthetic lab report, checking it, and highlighting the cited line of a value"></a>
+**[IntelliDocs](https://github.com/sagnik31/IntelliDocs)** is agentic document AI where models read and code decides. A LangGraph workflow reads medical and finance documents with a 4B vision-language model, checks every value in code and sends what it can't trace to a person. A tool-calling agent answers questions, and no answer is shown until code finds each number on the line it cites. An MCP server offers the same read-only tools to other clients. It runs small local models on purpose: documents stay on the machine, and the evals show how far deterministic guardrails can make up for a small model's errors.
 
-Document AI where models read and code decides. A LangGraph workflow reads medical and finance documents with a 4B vision-language model and checks every value in code. A tool-calling agent answers questions, and code checks every number against the line it cites before showing it. It runs small local models on purpose: if the guardrails make a 4B model safe, they hold for a stronger one.
-
-- **Durable agent runs:** a LangGraph graph with Postgres checkpoints, a leased job queue, model fallback with a circuit breaker, and every step stored and replayable.
-- **Deterministic guardrails:** structured outputs, derived values, flags and every page built by code, and human-in-the-loop review when a value can't be traced.
-- **Citation grounding and MCP:** the tool-calling chat shows no answer until code finds each number on the line it cites; an MCP server gives outside clients the same read-only tools through the API, so permissions and the audit log cover every call.
-- **Evals:** fault-injection evals gated in CI, a record-and-replay harness, and live evals with Wilson intervals, LLM-as-a-judge and prompt-injection tests.
-
-**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): the checks catch 98% of 1,503 injected faults, and the chat has never shown a wrong value in a live run (152 of 152 questions in the latest runs).
-
-## Focus areas
-
-- Agent orchestration and custom harness design, tool/function calling, MCP
-- Multimodal and multilingual voice agents (Indic languages and code-mixed English)
-- RAG and embeddings: RAG over vector databases (Qdrant, Pinecone) in production; embedding-based routing and ranking in these repos
-- Agent evaluation: golden datasets, LLM-as-a-judge, model benchmarking
-- LLMOps: LLM gateways, cost attribution, latency, observability
-
-**In these repos:** Python, Go, FastAPI, LangGraph, Ollama, MCP, PostgreSQL, OpenTelemetry, React, TypeScript · **In production work:** Google ADK, LangChain, Langfuse, Qdrant, Pinecone, Java, GCP, AWS, Kubernetes
-
-**How I build:** with AI coding agents (Claude Code), held to architecture decision records, tests and eval gates that I design.
+**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): fault-injection evals in CI catch 98% of 1,503 faults injected into medical records. No recorded eval run has shown a wrong value in the chat; the latest runs passed 152 of 152 questions.
 
 ## Other projects
 
-- **[Word Hunt](https://github.com/sagnik31/word-hunt)**: a daily word game where each guess is ranked by GloVe embedding similarity across 31,000 words ([play it](https://sagnik31.github.io/word-hunt/); the free-tier server can take a minute to wake). Its clues come from a generator–verifier loop of small local models (Qwen and Gemma on Ollama) grounded in WordNet: a second model fact-checks each set and plays the game from the clues alone, and a set that fails goes back to the writer with what failed. 187 of 200 clue sets passed every check. Built with FastAPI and vanilla JS, with tests guarding the scoring and word-list rules.
-- **[Focus Lock](https://github.com/sagnik31/focus-lock)**: systems and security engineering in Go. A Windows app and website blocker that keeps a focus session in force even if you close the window, kill the process or change the clock. An elevated enforcer restarts itself every minute, the config is HMAC-signed, and one pure policy function lets a running session get stricter but never weaker. Built with Go and React (TypeScript) on Wails, with weekly signed releases.
+- **[Word Hunt](https://github.com/sagnik31/word-hunt)** ([play it](https://sagnik31.github.io/word-hunt/), up to a minute to load): a daily word game that ranks guesses by meaning over 31,472 words, with clues that local LLMs write, fact-check and play-test.
+- **[Focus Lock](https://github.com/sagnik31/focus-lock)** ([download](https://github.com/sagnik31/focus-lock/releases/latest)): a tamper-resistant Windows app and website blocker in Go and React, with a self-restarting elevated enforcer, an HMAC-signed config and automated releases with signed checksums.
+
+## Stack
+
+**In production work:** Google ADK, Langfuse, Qdrant, Pinecone, Java, GCP, AWS, Kubernetes · **In these repos:** Python, Go, FastAPI, LangGraph, Ollama, MCP, PostgreSQL, OpenTelemetry, React, TypeScript
+
+**How I build:** with AI coding agents (Claude Code), held to architecture decision records, tests and eval gates that I design.
 
 ## Open-source contributions
 
