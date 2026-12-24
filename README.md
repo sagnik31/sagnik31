@@ -1,6 +1,6 @@
 # Sagnik Chakraborty
 
-Agentic AI Engineer. I build production LLM agent systems: orchestration harnesses, tool calling, failure recovery, agent memory, evals and multilingual voice for Indic languages. I have shipped production LLM systems since 2025, after 7+ years of backend engineering at Amazon, Dremio, BeepKart and Walmart Global Tech.
+Senior Agentic AI Engineer. I build production LLM agent systems: orchestration harnesses, tool calling, failure recovery, agent memory, evals and multilingual voice for Indic languages. I have shipped production LLM systems since 2025, after 7+ years of backend engineering at Amazon, Dremio, BeepKart and Walmart Global Tech.
 
 **Open to** Agentic AI and AI Engineer roles · available now · based in Bengaluru, India, and open to relocation with visa sponsorship
 
@@ -9,16 +9,16 @@ Agentic AI Engineer. I build production LLM agent systems: orchestration harness
 **Reliance Intelligence (Jio, India's largest telecom operator) · JioBharatIQ, a multilingual AI assistant in private beta · Mar–Nov 2026 (contract)**, on the agentic orchestration team. Closed source.
 
 - **Deterministic fast path in the orchestrator:** app-action taps run their bound tool with no LLM call, in about 1–2 s instead of 20–90 s, behind a circuit-breaker fallback and a feature flag.
-- **Agent reliability:** a forced fallback answer where 61% of tool-failure turns had been silent; a maps tool's payload cut about 100×, from ~271K to ~3K tokens; a safety net so voice mode never goes silent.
+- **Agent reliability:** a forced fallback answer where 61% of tool-failure turns had been silent; a maps tool's payload cut from ~271K to ~3K tokens; a safety net so voice mode never goes silent.
 - **Multilingual voice output:** one streamed model call split into a spoken and an on-screen answer, across Indic languages and code-mixed English.
 - **Agent evals and model selection:** a ~1,000-case multilingual golden set scored with LLM-as-a-judge plus skill-routing and tool-calling accuracy, intent classification for query-complexity routing, per-language model evals, and latency and quality benchmarks that informed the production model migration.
-- **LLMOps:** per-query cost attribution on every LLM gateway call, which fixed a ~2.2× token under-count on tool turns; orchestrator observability with distributed tracing and AI monitoring.
+- **LLMOps:** per-query LLM cost attribution, and a fix for a ~2.2× token under-count on tool turns; orchestrator observability with distributed tracing and AI monitoring.
 
 ## Featured project: IntelliDocs
 
 **[IntelliDocs](https://github.com/sagnik31/IntelliDocs)** is agentic document AI where models read and code decides. A LangGraph workflow reads medical and finance documents with a 4B vision-language model, checks every value in code and sends what it can't trace to a person. A tool-calling agent answers questions, and no answer is shown until code finds each number on the line it cites. An MCP server offers the same read-only tools to other clients. It runs small local models on purpose: documents stay on the machine, and the evals show how far deterministic guardrails can make up for a small model's errors.
 
-**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): fault-injection evals in CI catch 98% of 1,503 faults injected into medical records. No recorded eval run has shown a wrong value in the chat; the latest runs passed 152 of 152 questions.
+**Results** on synthetic data ([all results](https://github.com/sagnik31/IntelliDocs/blob/main/docs/eval-results.md)): fault-injection evals in CI catch 98% of 1,932 injected faults across two domain packs (medical and finance). No recorded eval run has shown a wrong value in the chat; the latest runs passed 152 of 152 questions.
 
 ## Other projects
 
@@ -27,7 +27,7 @@ Agentic AI Engineer. I build production LLM agent systems: orchestration harness
 
 ## Stack
 
-**In production work:** Google ADK, Langfuse, Qdrant, Pinecone, Java, GCP, AWS, Kubernetes · **In these repos:** Python, Go, FastAPI, LangGraph, Ollama, MCP, PostgreSQL, OpenTelemetry, React, TypeScript
+**In production work:** Python, Java, Google ADK, MCP, Langfuse, OpenTelemetry, Qdrant, Pinecone, GCP, AWS, Docker, Kubernetes · **In these repos:** Python, Go, FastAPI, LangGraph, Ollama, MCP, PostgreSQL, OpenTelemetry, React, TypeScript
 
 **How I build:** with AI coding agents (Claude Code), held to architecture decision records, tests and eval gates that I design.
 
